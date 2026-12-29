@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#be185d" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <title>أمنياتنا 2027 ✨ — قائمة الأحلام المشتركة</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 50%, #fffbeb 100%);
+      --header-grad: linear-gradient(135deg, #9d174d 0%, #6b21a8 60%, #b45309 100%);
+      --pink-card: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      --pink-border: #fda4af;
+      --pink-text: #be123c;
+      --blue-card: linear-gradient(135deg, #eff6ff, #dbeafe);
+      --blue-border: #93c5fd;
+      --blue-text: #1d4ed8;
+      --gold-card: linear-gradient(135deg, #fffbeb, #fef3c7);
+      --gold-border: #fcd34d;
+      --gold-text: #b45309;
+      --dark: #1e1b4b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; font-family: 'Tajawal', 'Segoe UI', system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg-grad); color: var(--dark); min-height: 100vh; padding-bottom: 40px; }
+
+    #lockScreen {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at top right, #831843, #3b0764 60%, #1e1b4b 100%);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lock-card {
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px);
+      width: 100%; max-width: 400px; border-radius: 28px; padding: 34px 26px;
+      text-align: center; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+      border: 2px solid rgba(253, 224, 71, 0.4);
+    }
+    .lock-icon {
+      width: 68px; height: 68px; margin: 0 auto 16px; border-radius: 22px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: white; font-size: 2rem; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.4);
+    }
+    .lock-input {
+      width: 100%; padding: 14px; border-radius: 14px; border: 2px solid #fbcfe8;
+      font-size: 1.1rem; text-align: center; margin-bottom: 12px; outline: none;
+    }
+    .lock-input:focus { border-color: #db2777; }
+    .lock-err { color: #e11d48; font-size: 0.86rem; font-weight: 700; margin-bottom: 10px; display: none; }
+
+    .navbar {
+      background: var(--header-grad); color: white; padding: 16px 22px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      box-shadow: 0 6px 24px rgba(157, 23, 77, 0.25); position: sticky; top: 0; z-index: 100;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 1.25rem; }
+    .sync-badge { font-size: 0.75rem; background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 20px; }
+    .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      border: none; padding: 9px 15px; border-radius: 14px; font-weight: 700;
+      cursor: pointer; font-size: 0.88rem; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-glass { background: rgba(255,255,255,0.16); color: white; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-glass:hover { background: rgba(255,255,255,0.28); }
+    .btn-primary { background: linear-gradient(135deg, #db2777, #9333ea); color: white; box-shadow: 0 4px 14px rgba(219, 39, 119, 0.3); }
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+    .btn-soft { background: white; color: var(--dark); border: 1px solid #f3e8ff; }
+
+    .container { max-width: 960px; margin: 22px auto; padding: 0 16px; }
+
+    .progress-card {
+      background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px);
+      border-radius: 24px; padding: 20px 24px; border: 1px solid #fce7f3;
+      box-shadow: 0 10px 30px rgba(157, 23, 77, 0.06); margin-bottom: 20px;
+    }
+    .prog-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .prog-bar-bg { width: 100%; height: 14px; background: #fce7f3; border-radius: 20px; overflow: hidden; }
+    .prog-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ec4899, #8b5cf6, #f59e0b); border-radius: 20px; transition: width 0.5s ease; }
+
+    .filters-wrap { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .chip {
+      padding: 7px 14px; border-radius: 20px; border: 1px solid #fbcfe8; background: white;
+      font-size: 0.84rem; font-weight: 700; cursor: pointer; color: var(--dark); transition: 0.2s;
+    }
+    .chip.active { background: #be185d; color: white; border-color: #be185d; }
+
+    .wish-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .wish-card {
+      border-radius: 22px; padding: 20px; border: 2px solid transparent;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04); transition: 0.25s; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .wish-card:hover { transform: translateY(-3px); }
+    .wish-card.theme-pink { background: var(--pink-card); border-color: var(--pink-border); }
+    .wish-card.theme-blue { background: var(--blue-card); border-color: var(--blue-border); }
+    .wish-card.theme-gold { background: var(--gold-card); border-color: var(--gold-border); }
+    .wish-card.done { opacity: 0.85; }
+
+    .wish-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .owner-tag { font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 12px; background: rgba(255,255,255,0.75); }
+    .theme-pink .owner-tag { color: var(--pink-text); }
+    .theme-blue .owner-tag { color: var(--blue-text); }
+    .theme-gold .owner-tag { color: var(--gold-text); }
+
+    .cat-tag { font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 12px; background: rgba(255,255,255,0.65); color: var(--dark); }
+    .wish-title { margin: 6px 0; font-size: 1.12rem; font-weight: 800; }
+    .wish-card.done .wish-title { text-decoration: line-through; }
+    .wish-note { font-size: 0.88rem; color: #475569; margin: 0 0 12px; line-height: 1.5; }
+    .memory-box {
+      background: rgba(255,255,255,0.75); border-radius: 12px; padding: 8px 12px;
+      font-size: 0.82rem; color: #92400e; margin-bottom: 12px; border-right: 3px solid #f59e0b;
+    }
+    .wish-actions { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid rgba(0,0,0,0.06); gap: 6px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(30, 27, 75, 0.6); backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 500;
+    }
+    .modal-box {
+      background: white; width: 100%; max-width: 440px; border-radius: 26px; padding: 24px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25); border: 1px solid #fce7f3;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; }
+    .form-control { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid #e2e8f0; font-size: 0.95rem; }
+    .color-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .color-opt {
+      padding: 10px 6px; border-radius: 14px; border: 2px solid #e2e8f0; text-align: center;
+      cursor: pointer; font-weight: 800; font-size: 0.82rem; transition: 0.15s;
+    }
+    .color-opt.selected { border-color: #1e1b4b; transform: scale(1.03); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<div id="lockScreen">
+  <div class="lock-card">
+    <div class="lock-icon">✨</div>
+    <h2 id="lockTitle">أمنياتنا 2027</h2>
+    <p id="lockSub" style="color:var(--muted); font-size:0.9rem; margin-bottom:18px;">أدخلي كلمة المرور لفتح كبسولة الأحلام المشتركة</p>
+    <input type="password" id="lockInput" class="lock-input" placeholder="كلمة المرور..." onkeydown="if(event.key==='Enter') handleLockSubmit()" />
+    <input type="password" id="lockConfirmInput" class="lock-input hidden" placeholder="تأكيد كلمة المرور الجديدة..." onkeydown="if(event.key==='Enter') handleLockSubmit()" />
+    <div id="lockErr" class="lock-err"></div>
+    <button class="btn btn-primary" style="width:100%; justify-content:center; padding:13px; font-size:1rem;" id="lockSubmitBtn" onclick="handleLockSubmit()">🔓 دخول</button>
+  </div>
+</div>
+
+<div id="appWrapper" class="hidden">
+  <nav class="navbar">
+    <div class="brand">
+      <span style="font-size:1.6rem;">💫</span>
+      <div>
+        <h1>أمنياتنا 2027 ✨</h1>
+        <span class="sync-badge" id="syncBadge">☁️ متصل بالسحابة</span>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn btn-glass" onclick="openCatModal()">🏷️ التصنيفات</button>
+      <button class="btn btn-glass" onclick="openPassModal()">🔑 كلمة المرور</button>
+      <button class="btn btn-glass" onclick="lockNow()">🔒</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="progress-card">
+      <div class="prog-top">
+        <div>
+          <strong style="font-size:1.05rem;">🌟 رحلة تحقيق أحلامنا في 2027</strong>
+          <div style="font-size:0.86rem; color:var(--muted); margin-top:3px;" id="progText">تم تحقيق 0 من أصل 0 أمنيات</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="pickRandomWish()">🎲 أمنية عشوائية</button>
+          <button class="btn btn-primary" onclick="openWishModal()">➕ أمنية جديدة</button>
+        </div>
+      </div>
+      <div class="prog-bar-bg"><div class="prog-bar-fill" id="progFill"></div></div>
+    </div>
+
+    <div class="filters-wrap">
+      <div class="filter-row">
+        <span style="font-size:0.82rem; font-weight:800; color:var(--muted);">اللون:</span>
+        <button class="chip active" onclick="setColorFilter('all', this)">الكل ✨</button>
+        <button class="chip" onclick="setColorFilter('pink', this)">🌸 وردي (لها)</button>
+        <button class="chip" onclick="setColorFilter('blue', this)">💙 أزرق (له)</button>
+        <button class="chip" onclick="setColorFilter('gold', this)">💖 ذهبي (مشتركة)</button>
+      </div>
+      <div class="filter-row" id="catFilterRow"></div>
+    </div>
+
+    <div class="wish-grid" id="wishGrid"></div>
+  </div>
+</div>
+
+<!-- نافذة إضافة أمنية -->
+<div id="wishModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3 style="margin-top:0; color:#9d174d;">✨ إضافة أمنية جديدة لعام 2027</h3>
+    <div class="form-group">
+      <label>عنوان الأمنية</label>
+      <input type="text" id="wTitle" class="form-control" placeholder="مثلاً: رحلة إلى مدينة ساحلية..." />
+    </div>
+    <div class="form-group">
+      <label>لون البطاقة (لمن هذه الأمنية؟)</label>
+      <div class="color-choices">
+        <div class="color-opt selected" style="background:var(--pink-card); color:var(--pink-text);" onclick="selectWishColor('pink', this)">🌸 وردي<br><small>تخصّها</small></div>
+        <div class="color-opt" style="background:var(--blue-card); color:var(--blue-text);" onclick="selectWishColor('blue', this)">💙 أزرق<br><small>تخصّه</small></div>
+        <div class="color-opt" style="background:var(--gold-card); color:var(--gold-text);" onclick="selectWishColor('gold', this)">💖 ذهبي<br><small>مشتركة</small></div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>التصنيف</label>
+      <div style="display:flex; gap:8px;">
+        <select id="wCat" class="form-control"></select>
+        <button type="button" class="btn btn-soft" onclick="quickAddCategory()" style="white-space:nowrap;">+ تصنيف</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>تفاصيل أو إهداء صغير (اختياري)</label>
+      <textarea id="wNote" class="form-control" rows="2" placeholder="اكتبي ملاحظة جميلة..."></textarea>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn btn-soft" onclick="closeModal('wishModal')">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveNewWish()">💾 حفظ الأمنية</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة التصنيفات -->
+<div id="catModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3 style="margin-top:0; color:#6b21a8;">🏷️ إدارة التصنيفات المخصصة</h3>
+    <div style="display:flex; gap:8px; margin-bottom:14px;">
+      <input type="text" id="newCatInput" class="form-control" placeholder="مثلاً: 📚 قراءة أو 💍 مناسبات" />
+      <button class="btn btn-primary" onclick="addCategoryFromModal()">إضافة</button>
+    </div>
+    <div id="catListWrap" style="max-height:220px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-bottom:14px;"></div>
+    <div style="text-align:left;">
+      <button class="btn btn-soft" onclick="closeModal('catModal')">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة تغيير كلمة المرور -->
+<div id="passModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3 style="margin-top:0; color:#9d174d;">🔑 تغيير كلمة المرور المشتركة</h3>
+    <div class="form-group">
+      <label>كلمة المرور الحالية</label>
+      <input type="password" id="oldPassIn" class="form-control" />
+    </div>
+    <div class="form-group">
+      <label>كلمة المرور الجديدة</label>
+      <input type="password" id="newPassIn" class="form-control" />
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn btn-soft" onclick="closeModal('passModal')">إلغاء</button>
+      <button class="btn btn-primary" onclick="changeAppPassword()">تحديث الكلمة</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'our_wishes_2027_local_v1';
+  const dbHost = 'alhaypharm-96df7-default-rtdb' + '.firebaseio.com';
+  const CLOUD_URL = 'https://' + dbHost + '/our_wishes_2027.json';
+
+  let state = {
+    passHash: '',
+    categories: ['✈️ سفر ومغامرات', '☕ مقاهي ومطاعم', '🎁 هدايا ومفاجآت', '🎯 أهداف وإنجازات'],
+    wishes: [],
+    updatedAt: 0
+  };
+
+  let isCreatingPass = false;
+  let selectedWishColor = 'pink';
+  let filterColor = 'all';
+  let filterCat = 'all';
+
+  async function hashText(text) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function loadLocal() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try { state = JSON.parse(saved); } catch (e) {}
+    }
+  }
+
+  function saveLocal() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  async function pushCloud() {
+    const badge = document.getElementById('syncBadge');
+    try {
+      const res = await fetch(CLOUD_URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(state)
+      });
+      if (res.ok && badge) badge.innerText = '☁️ تمت المزامنة';
+    } catch (e) {
+      if (badge) badge.innerText = '● حفظ محلي';
+    }
+  }
+
+  async function syncCloud(initial = false) {
+    const badge = document.getElementById('syncBadge');
+    try {
+      const res = await fetch(CLOUD_URL + '?t=' + Date.now());
+      if (!res.ok) return;
+      const cloud = await res.json();
+      if (cloud && typeof cloud === 'object') {
+        const cloudTime = Number(cloud.updatedAt || 0);
+        const localTime = Number(state.updatedAt || 0);
+        if (cloudTime > localTime || (!state.passHash && cloud.passHash)) {
+          state = {
+            passHash: cloud.passHash || state.passHash || '',
+            categories: cloud.categories || state.categories,
+            wishes: cloud.wishes || [],
+            updatedAt: cloudTime
+          };
+          saveLocal();
+          if (!document.getElementById('appWrapper').classList.contains('hidden')) {
+            renderAll();
+          }
+          if (badge) badge.innerText = '☁️ محدّث تلقائياً';
+        } else if (localTime > cloudTime) {
+          await pushCloud();
+        }
+      }
+    } catch (e) {}
+    if (initial) setupLockScreen();
+  }
+
+  function setupLockScreen() {
+    const title = document.getElementById('lockTitle');
+    const sub = document.getElementById('lockSub');
+    const confirmIn = document.getElementById('lockConfirmInput');
+    const btn = document.getElementById('lockSubmitBtn');
+
+    if (!state.passHash) {
+      isCreatingPass = true;
+      title.innerText = 'إعداد كلمة المرور لأول مرة ✨';
+      sub.innerText = 'أنشئي كلمة مرور سرية لكما للدخول إلى قائمة الأمنيات';
+      confirmIn.classList.remove('hidden');
+      btn.innerText = '💖 حفظ كلمة المرور والدخول';
+    } else {
+      isCreatingPass = false;
+      title.innerText = 'أمنياتنا 2027 ✨';
+      sub.innerText = 'أدخلي كلمة المرور لفتح كبسولة الأحلام المشتركة';
+      confirmIn.classList.add('hidden');
+      btn.innerText = '🔓 دخول';
+    }
+  }
+
+  async function handleLockSubmit() {
+    const p1 = document.getElementById('lockInput').value.trim();
+    const p2 = document.getElementById('lockConfirmInput').value.trim();
+    const err = document.getElementById('lockErr');
+    err.style.display = 'none';
+
+    if (!p1) return;
+
+    if (isCreatingPass) {
+      if (p1.length < 4) {
+        err.innerText = 'يرجى اختيار كلمة مرور من 4 رموز على الأقل';
+        err.style.display = 'block';
+        return;
+      }
+      if (p1 !== p2) {
+        err.innerText = 'كلمتا المرور غير متطابقتين';
+        err.style.display = 'block';
+        return;
+      }
+      state.passHash = await hashText(p1);
+      state.updatedAt = Date.now();
+      saveLocal();
+      await pushCloud();
+      unlockSuccess();
+    } else {
+      const h = await hashText(p1);
+      if (h === state.passHash) {
+        unlockSuccess();
+      } else {
+        err.innerText = '❌ كلمة المرور غير صحيحة';
+        err.style.display = 'block';
+        document.getElementById('lockInput').value = '';
+      }
+    }
+  }
+
+  function unlockSuccess() {
+    document.getElementById('lockInput').value = '';
+    document.getElementById('lockConfirmInput').value = '';
+    document.getElementById('lockScreen').classList.add('hidden');
+    document.getElementById('appWrapper').classList.remove('hidden');
+    renderAll();
+  }
+
+  function lockNow() {
+    document.getElementById('appWrapper').classList.add('hidden');
+    document.getElementById('lockScreen').classList.remove('hidden');
+    setupLockScreen();
+  }
+
+  function saveAndSync() {
+    state.updatedAt = Date.now();
+    saveLocal();
+    pushCloud();
+    renderAll();
+  }
+
+  function openWishModal() {
+    document.getElementById('wTitle').value = '';
+    document.getElementById('wNote').value = '';
+    const sel = document.getElementById('wCat');
+    sel.innerHTML = (state.categories || []).map(c => `<option value="${c}">${c}</option>`).join('');
+    document.getElementById('wishModal').classList.remove('hidden');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.add('hidden');
+  }
+
+  function selectWishColor(color, el) {
+    selectedWishColor = color;
+    document.querySelectorAll('.color-opt').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function quickAddCategory() {
+    const name = prompt('اكتبي اسم التصنيف الجديد (مع رمز تعبيري إن أحببتِ):');
+    if (name && name.trim()) {
+      if (!state.categories.includes(name.trim())) {
+        state.categories.push(name.trim());
+        saveAndSync();
+      }
+      const sel = document.getElementById('wCat');
+      sel.innerHTML = state.categories.map(c => `<option value="${c}">${c}</option>`).join('');
+      sel.value = name.trim();
+    }
+  }
+
+  function saveNewWish() {
+    const title = document.getElementById('wTitle').value.trim();
+    if (!title) { alert('يرجى كتابة عنوان الأمنية'); return; }
+    const cat = document.getElementById('wCat').value || '✨ عام';
+    const note = document.getElementById('wNote').value.trim();
+
+    if (!state.wishes) state.wishes = [];
+    state.wishes.unshift({
+      id: 'w_' + Date.now(),
+      title,
+      color: selectedWishColor,
+      category: cat,
+      note,
+      done: false,
+      memory: ''
+    });
+    closeModal('wishModal');
+    saveAndSync();
+  }
+
+  function toggleWishDone(id) {
+    const w = state.wishes.find(x => x.id === id);
+    if (!w) return;
+    if (!w.done) {
+      const mem = prompt('🎉 مبارك تحقق الأمنية! اكتبي ذكرى أو تاريخ لهذا اليوم (اختياري):') || '';
+      w.done = true;
+      w.memory = mem.trim() || new Date().toLocaleDateString('ar-DZ');
+    } else {
+      w.done = false;
+      w.memory = '';
+    }
+    saveAndSync();
+  }
+
+  function cycleWishColor(id) {
+    const w = state.wishes.find(x => x.id === id);
+    if (!w) return;
+    const order = ['pink', 'blue', 'gold'];
+    w.color = order[(order.indexOf(w.color) + 1) % order.length];
+    saveAndSync();
+  }
+
+  function deleteWish(id) {
+    if (!confirm('حذف هذه الأمنية من القائمة؟')) return;
+    state.wishes = state.wishes.filter(x => x.id !== id);
+    saveAndSync();
+  }
+
+  function setColorFilter(c, btn) {
+    filterColor = c;
+    btn.parentElement.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderWishes();
+  }
+
+  function setCatFilter(cat) {
+    filterCat = cat;
+    renderCatFilters();
+    renderWishes();
+  }
+
+  function renderCatFilters() {
+    const row = document.getElementById('catFilterRow');
+    let html = `<span style="font-size:0.82rem; font-weight:800; color:var(--muted);">التصنيف:</span>`;
+    html += `<button class="chip ${filterCat === 'all' ? 'active' : ''}" onclick="setCatFilter('all')">الكل</button>`;
+    (state.categories || []).forEach(c => {
+      html += `<button class="chip ${filterCat === c ? 'active' : ''}" onclick="setCatFilter('${c.replace(/'/g, "\'")}')">${c}</button>`;
+    });
+    row.innerHTML = html;
+  }
+
+  function renderWishes() {
+    const grid = document.getElementById('wishGrid');
+    grid.innerHTML = '';
+    const wishesList = state.wishes || [];
+    const total = wishesList.length;
+    const doneCount = wishesList.filter(w => w.done).length;
+    const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+    document.getElementById('progText').innerText = `تم تحقيق ${doneCount} من أصل ${total} أمنيات (${pct}%)`;
+    document.getElementById('progFill').style.width = pct + '%';
+
+    const ownerLabels = { pink: '🌸 تخصّها', blue: '💙 تخصّه', gold: '💖 مشتركة' };
+
+    wishesList.forEach(w => {
+      if (filterColor !== 'all' && w.color !== filterColor) return;
+      if (filterCat !== 'all' && w.category !== filterCat) return;
+
+      const card = document.createElement('div');
+      card.className = `wish-card theme-${w.color || 'pink'} ${w.done ? 'done' : ''}`;
+      card.innerHTML = `
+        <div>
+          <div class="wish-top">
+            <span class="owner-tag">${ownerLabels[w.color] || '🌸 أمنية'}</span>
+            <span class="cat-tag">${w.category || ''}</span>
+          </div>
+          <h4 class="wish-title">${w.title}</h4>
+          ${w.note ? `<p class="wish-note">${w.note}</p>` : ''}
+          ${w.done && w.memory ? `<div class="memory-box">📸 ذكرى التحقق: ${w.memory}</div>` : ''}
+        </div>
+        <div class="wish-actions">
+          <button class="btn btn-soft" style="padding:6px 12px; font-size:0.82rem;" onclick="toggleWishDone('${w.id}')">
+            ${w.done ? '🏆 تحققت!' : '⬜ تحديد كمتحققة'}
+          </button>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-soft" style="padding:6px 10px;" onclick="cycleWishColor('${w.id}')" title="تغيير اللون">🎨</button>
+            <button class="btn btn-soft" style="padding:6px 10px; color:#e11d48;" onclick="deleteWish('${w.id}')" title="حذف">🗑️</button>
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+
+  function pickRandomWish() {
+    const pending = (state.wishes || []).filter(w => !w.done);
+    if (!pending.length) { alert('كل الأمنيات محققة أو القائمة فارغة حالياً ✨'); return; }
+    const pick = pending[Math.floor(Math.random() * pending.length)];
+    alert(`🎲 اختيار القدر لكما اليوم:\n\n✨ ${pick.title}\n(${pick.category})`);
+  }
+
+  function openCatModal() {
+    renderCatModalList();
+    document.getElementById('catModal').classList.remove('hidden');
+  }
+
+  function renderCatModalList() {
+    const wrap = document.getElementById('catListWrap');
+    wrap.innerHTML = (state.categories || []).map((c, idx) => `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:#fdf2f8; border-radius:12px;">
+        <strong>${c}</strong>
+        <button class="btn btn-soft" style="padding:4px 10px; color:#e11d48;" onclick="deleteCategory(${idx})">حذف</button>
+      </div>`).join('');
+  }
+
+  function addCategoryFromModal() {
+    const inp = document.getElementById('newCatInput');
+    const val = inp.value.trim();
+    if (!val) return;
+    if (!state.categories.includes(val)) {
+      state.categories.push(val);
+      inp.value = '';
+      saveAndSync();
+      renderCatModalList();
+    }
+  }
+
+  function deleteCategory(idx) {
+    state.categories.splice(idx, 1);
+    saveAndSync();
+    renderCatModalList();
+  }
+
+  function openPassModal() {
+    document.getElementById('oldPassIn').value = '';
+    document.getElementById('newPassIn').value = '';
+    document.getElementById('passModal').classList.remove('hidden');
+  }
+
+  async function changeAppPassword() {
+    const oldP = document.getElementById('oldPassIn').value.trim();
+    const newP = document.getElementById('newPassIn').value.trim();
+    if ((await hashText(oldP)) !== state.passHash) {
+      alert('❌ كلمة المرور الحالية غير صحيحة');
+      return;
+    }
+    if (newP.length < 4) {
+      alert('يرجى إدخال كلمة مرور جديدة من 4 رموز على الأقل');
+      return;
+    }
+    state.passHash = await hashText(newP);
+    closeModal('passModal');
+    saveAndSync();
+    alert('✅ تم تحديث كلمة المرور بنجاح ومزامنتها!');
+  }
+
+  function renderAll() {
+    renderCatFilters();
+    renderWishes();
+  }
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+
+  loadLocal();
+  setupLockScreen();
+  syncCloud(true);
+  setInterval(() => syncCloud(false), 4000);
+</script>
+</body>
+</html>

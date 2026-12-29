@@ -1,0 +1,17 @@
+{
+  "name": "أمنياتنا 2027 — قائمة الأحلام المشتركة",
+  "short_name": "أمنياتنا 2027",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fdf2f8",
+  "theme_color": "#be185d",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
